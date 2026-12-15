@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solder &amp; Sugar · Julia</title>
+<meta property="og:title" content="Solder &amp; Sugar · Julia">
+<meta property="og:description" content="A one-person hardware studio in London: sensor devices designed with AI, from idea to board, firmware and cost sheet.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cybercakecat.github.io/solder-sugar/">
+<meta property="og:image" content="https://cybercakecat.github.io/solder-sugar/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<meta name="description" content="A one-person hardware studio in London: sensor devices designed with AI, from idea to board, firmware and cost sheet.">
+<meta name="claude:search" content="A one-page portfolio for investors from Solder &amp; Sugar, a small hardware studio that takes device ideas from zero to working boards. A misty, cinematic hero with the sleep sensor on still water, a thin serif headline and a column of muted colour tiles for navigation, then key numbers, lead devices, apps, method, timeline and contact. Calm, premium hardware-startup look in powder, sage, olive and forest tones.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* VOICE: calm and assured, like a deep-tech maker that lets the product speak.
+   IDEA: a still, misty lake at dawn with one device resting on the water; the site sits in a rounded frame with a column of colour tiles as its index.
+   PICTURE: full-bleed fog-and-water scene, the Room Intelligence pebble floating with its reflection, huge thin serif headline over the sky.
+   COLOUR and TYPE: powder beige, sage mint, grey olive and deep forest, white type on the scene; Newsreader Light titles, Inter text, Plex Mono buttons.
+   LAYOUT: rounded frame; left a scrolling page, right a sticky column of numbered tiles; below 900px the tiles become a scrolling strip on top. */
+:root{color-scheme:light;
+  --page:#1F2120;--paper:#F2EEE9;--card:#FAF8F5;--ink:#1F261F;--mut:#5C625B;--line:#DCD6CE;
+  --powder:#D8CCC2;--sage:#BCCDC3;--olive:#8F9488;--olive2:#717869;--moss:#535B4E;--forest:#2E3A2A}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--page);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:300;margin:0;line-height:1.04;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(36px,4.6vw,60px)}
+h3{font-family:Inter,sans-serif;font-weight:600;font-size:19px;line-height:1.25;letter-spacing:0}
+p{margin:0}
+:focus-visible{outline:2px solid var(--forest);outline-offset:3px;border-radius:6px}
+
+/* frame */
+.frame{margin:clamp(8px,2vw,28px);background:#fff;border-radius:30px;padding:9px;display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:9px}
+.page{border-radius:22px;overflow:hidden;background:var(--paper)}
+.side{position:sticky;top:clamp(8px,2vw,28px);height:calc(100vh - 2*clamp(8px,2vw,28px) - 18px);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.side a{flex:1 1 0;transition:filter .2s,flex-grow .6s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;gap:8px;padding:0 20px;text-decoration:none;font-size:15px;font-weight:500;color:var(--ink);background:var(--t);border-top:1px solid rgba(0,0,0,.07)}
+.side a:first-child{border-top:0}
+.side a i{font-style:normal;color:rgba(31,38,31,.55);font-variant-numeric:tabular-nums;width:20px}
+.side a.d{color:#F2F0EA}.side a.d i{color:rgba(242,240,234,.6)}
+.side a:hover,.side a[aria-current=true]{filter:brightness(.94)}
+.side a[aria-current=true]{box-shadow:inset 3px 0 0 currentColor}
+
+/* hero scene */
+.hero{position:relative;height:clamp(600px,calc(100vh - 2*clamp(8px,2vw,28px) - 18px),980px);overflow:hidden;color:#fff;
+  background:linear-gradient(180deg,#A7B6C2 0%,#BEC4CC 26%,#D3CDD1 47%,#C9C6CA 53.5%,#98A5B0 54%,#7C8B98 66%,#56636F 86%,#47525D 100%)}
+.hero::before{content:"";position:absolute;inset:44% -10% 40%;background:radial-gradient(60% 100% at 50% 50%,rgba(240,236,238,.75),transparent 70%);filter:blur(18px)}
+.hero::after{content:"";position:absolute;inset:54% 0 0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.05) 0 1px,transparent 1px 9px);mask:linear-gradient(180deg,#000,transparent 80%)}
+.logo{position:absolute;top:26px;left:30px;z-index:3;display:flex;align-items:center;gap:10px;font:600 17px Inter,sans-serif;letter-spacing:.02em;text-decoration:none}
+.logo svg{width:24px;height:24px}
+.hero h1 span{display:inline-block}
+.hero h1{transform:translateY(var(--hy,0px));position:absolute;z-index:2;top:15%;left:0;right:0;text-align:center;font-size:clamp(46px,8.2vw,122px);line-height:.98;padding:0 4%;text-shadow:0 2px 30px rgba(60,70,90,.18)}
+.pebble{position:absolute;z-index:1;left:50%;top:66%;width:clamp(200px,22vw,330px);transform:translate(-50%,calc(-78% + var(--py,0px)))}
+.float{position:relative;z-index:1}
+.ring{position:absolute;left:-6%;right:-6%;top:84%;height:26%;border-radius:50%;border:1px solid rgba(255,255,255,.5);opacity:0;pointer-events:none}
+.pebble img{display:block;width:100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.pebble img.ref{position:absolute;top:100%;left:0;width:100%;margin-top:-34%;transform:scaleY(-1);opacity:.4;filter:blur(1.5px);mask:linear-gradient(0deg,#000 10%,transparent 60%)}
+.pebble::after{content:"";position:absolute;left:8%;right:8%;bottom:4%;height:16%;background:radial-gradient(closest-side,rgba(30,40,50,.45),transparent);filter:blur(6px);z-index:-1}
+.hero .sub{position:absolute;z-index:2;left:0;right:0;bottom:118px;text-align:center;font-size:clamp(15px,1.4vw,18px);color:rgba(255,255,255,.88);padding:0 8%}
+.mbtn{display:inline-flex;align-items:center;gap:14px;background:#fff;color:#1F261F;text-decoration:none;font:500 14px "IBM Plex Mono",monospace;letter-spacing:.08em;padding:7px 7px 7px 18px;border-radius:10px;min-height:44px;white-space:nowrap}
+.mbtn b{display:grid;place-items:center;width:32px;height:32px;border-radius:7px;background:var(--forest);color:#fff;font-weight:400}
+.mbtn b{transition:transform .3s,background .2s}
+.mbtn:hover b{background:#1B2419;transform:translateX(3px)}
+.hero .mbtn{position:absolute;z-index:2;left:50%;bottom:44px;transform:translateX(-50%)}
+
+/* sections */
+.w{padding:0 clamp(20px,4.5vw,64px)}
+.band{padding:clamp(56px,7vw,104px) 0}
+.k{font:500 13px "IBM Plex Mono",monospace;letter-spacing:.08em;color:var(--mut);margin-bottom:16px;display:block}
+.lede{color:var(--mut);font-size:18px;max-width:38em;margin-top:16px}
+.plate{position:relative;border-radius:18px;overflow:hidden;background:var(--c,var(--powder));aspect-ratio:4/3}
+.plate img{width:100%;height:100%;object-fit:cover;display:block}
+.plate video{width:100%;height:100%;object-fit:cover;display:block;background:var(--c)}
+.plate.cut img{object-fit:contain;padding:7%;filter:drop-shadow(0 16px 18px rgba(30,40,30,.18))}
+
+.statement{font:300 clamp(26px,2.9vw,40px)/1.28 Newsreader,serif;max-width:25em;text-wrap:pretty;padding-top:4px}
+.quote{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+.quote blockquote{margin:0;font:300 clamp(28px,3.4vw,44px)/1.2 Newsreader,serif;max-width:22em;text-wrap:balance}
+.quote cite{display:block;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--mut);margin-top:20px;font-style:normal}
+
+.ri{background:var(--forest);color:#EEF0E8}
+.ri .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.ri .k,.ri .lede{color:#B9C2B3}
+.ri .pics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ri .pics .plate:first-child{grid-column:span 2;aspect-ratio:16/10}
+.approw{margin-top:clamp(64px,8vw,110px)}
+.approw .apptxt{font:300 clamp(26px,2.8vw,38px)/1.2 Newsreader,serif;color:#EEF0E8;margin:0;max-width:24em;text-wrap:balance}
+.approw .appnote{margin-top:18px;font-size:14px;color:#9DA898}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,300px));justify-content:center;gap:clamp(16px,3.4vw,56px);align-items:start;margin-top:clamp(36px,4vw,56px)}
+.phones figure{margin:0}
+.phones figure:nth-child(2){margin-top:clamp(24px,3.6vw,48px)}
+.phones figure:nth-child(3){margin-top:clamp(48px,7.2vw,96px)}
+.phones img{display:block;width:100%;height:auto;aspect-ratio:600/1305;border-radius:clamp(22px,3vw,40px);border:clamp(4px,.55vw,7px) solid #10140F;box-shadow:0 44px 70px -36px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.07);background:#E9E4F4}
+.phones figcaption{font:500 12.5px/1.45 "IBM Plex Mono",monospace;letter-spacing:.03em;color:#B9C2B3;margin-top:16px}
+.facts{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px}
+.facts li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;font-size:16px;color:#DCE2D6}
+.facts li::before{content:"";width:7px;height:7px;margin-top:9px;border-radius:50%;background:var(--sage)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.gbtn{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:10px;font:500 14px "IBM Plex Mono",monospace;letter-spacing:.06em;text-decoration:none;border:1px solid rgba(238,240,232,.4)}
+.gbtn:hover{background:rgba(255,255,255,.08)}
+
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.card{display:flex;flex-direction:column;background:var(--card);border-radius:22px;overflow:hidden}
+.card .plate{border-radius:0;aspect-ratio:5/4}
+.card .body{display:flex;flex-direction:column;gap:10px;padding:20px 22px 22px;flex:1}
+.prob{color:var(--mut);font-size:15.5px}
+.stage{align-self:flex-start;font:500 12.5px "IBM Plex Mono",monospace;letter-spacing:.04em;padding:6px 10px;border-radius:8px;background:var(--sage);color:var(--forest)}
+.more{margin-top:auto;padding-top:6px;font:500 13.5px "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--forest);text-decoration:none}
+.more::after{content:" →"}
+.more:hover{text-decoration:underline;text-underline-offset:3px}
+.minik{margin:clamp(40px,5vw,64px) 0 0}
+.mini{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:16px}
+.mini figure{margin:0}.mini .plate{aspect-ratio:1}
+.mini figcaption{font-size:14px;margin-top:8px}.mini b{display:block;font-weight:600}.mini figcaption span{color:var(--mut)}
+
+.soft{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.app{display:flex;flex-direction:column;background:var(--card);border-radius:22px;overflow:hidden}
+.app .plate{border-radius:0;aspect-ratio:4/3}
+.app .plate img{object-position:50% 0}
+.app .plate.phone{display:flex;justify-content:center;align-items:flex-start;gap:14px;padding:26px 14px 0}
+.app .plate.phone img{flex:0 1 auto;min-width:0;width:auto;max-width:46%;height:auto;object-fit:contain;border-radius:16px;box-shadow:0 18px 36px rgba(0,0,0,.35)}
+.app .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+
+.method{background:var(--powder)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:44px 0 0;padding:0}
+.steps li{list-style:none;padding:22px 18px 0 0;border-top:1px solid var(--ink);position:relative}
+.steps i{font:500 13px "IBM Plex Mono",monospace;color:var(--mut);font-style:normal}
+.steps b{display:block;font:400 26px/1.1 Newsreader,serif;margin-top:6px}
+.steps p{color:var(--mut);font-size:15px;margin-top:8px}
+
+.tl{margin-top:40px;border-top:1px solid var(--line)}
+.tl>div{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.tl time{font:500 14px "IBM Plex Mono",monospace;letter-spacing:.04em;color:var(--olive2);white-space:nowrap;padding-top:3px}
+.tl b{font-weight:600}.tl p{color:var(--mut);margin-top:4px;font-size:15.5px}
+.model{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.model div{background:var(--t);border-radius:18px;padding:22px}
+.model h3{font:400 26px/1.1 Newsreader,serif}
+.model p{color:var(--ink);opacity:.75;font-size:15px;margin-top:8px}
+
+.lanes{margin-top:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lane{background:var(--t);border-radius:18px;padding:clamp(22px,3vw,34px)}
+.lane h3{font:400 clamp(26px,2.6vw,32px)/1.1 Newsreader,serif;margin-bottom:18px}
+.lane ul{margin:0;padding:0;list-style:none;border-top:1px solid rgba(31,38,31,.16)}
+.lane li{padding:16px 0;border-bottom:1px solid rgba(31,38,31,.16)}
+.lane li:last-child{border-bottom:0;padding-bottom:0}
+.lane li b{display:block;font-weight:600}
+.lane li span{color:rgba(31,38,31,.74);font-size:15.5px}
+.lane li.nx b{font:500 12.5px "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--moss);margin-bottom:2px}
+.aside{margin-top:22px;color:var(--mut);font-size:15.5px}
+.bg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,64px)}
+.bg ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.bg li{padding:18px 0;border-bottom:1px solid var(--line)}
+.bg li b{display:block;font-weight:600}.bg li span{color:var(--mut);font-size:15.5px}
+
+.contact{background:var(--moss);color:#F2F0EA;padding:clamp(48px,6vw,88px) 0}
+.contact .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:end}
+.contact p{color:#D4D9CE;margin-top:14px;max-width:30em}
+.links{display:grid;gap:8px}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:12px 18px;border-radius:12px;background:rgba(255,255,255,.08);text-decoration:none;font-weight:500}
+.links a:hover{background:rgba(255,255,255,.14)}
+.links a span{font:500 12.5px "IBM Plex Mono",monospace;letter-spacing:.04em;color:#C9D0C3}
+.links a.main{background:#F2F0EA;color:var(--forest)}.links a.main span{color:var(--moss)}
+footer{background:var(--forest);color:#B9C2B3;font-size:13.5px;padding:26px 0}
+footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+
+@media(max-width:1100px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){
+  .frame{grid-template-columns:minmax(0,1fr);margin:6px;padding:6px;border-radius:22px;gap:6px}
+  .side{order:-1;position:sticky;top:6px;z-index:20;height:auto;flex-direction:row;overflow-x:auto;scrollbar-width:none;border-radius:16px}
+  .side a{flex:none;min-height:46px;padding:0 16px;border-top:0;border-left:1px solid rgba(0,0,0,.07)}
+  .side a i{width:auto}
+  .page{border-radius:16px}
+  .hero{height:min(88vh,760px)}
+  .ri .grid,.bg,.contact .w{grid-template-columns:minmax(0,1fr)}
+  .phones{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:62%;justify-content:start;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
+  .phones{margin-right:calc(-1*clamp(20px,4.5vw,64px));padding-right:clamp(20px,4.5vw,64px)}
+  .phones figure{scroll-snap-align:start}
+  .phones figure:nth-child(n){margin-top:0}
+  .soft,.model,.lanes{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr)}.steps li{padding:16px 0 18px}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  .cards{grid-template-columns:minmax(0,1fr)}.mini{grid-template-columns:1fr 1fr}
+  .hero h1{top:13%}
+  .pebble{width:62vw;top:56%}
+  .hero .sub{bottom:104px}
+  .tl>div{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+@media(prefers-reduced-motion:no-preference){
+  /* hero intro */
+  .hero h1 span{opacity:0;filter:blur(10px);transform:translateY(22px);animation:word 1.3s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.25s + var(--i)*.12s)}
+  @keyframes word{to{opacity:1;filter:none;transform:none}}
+  .hero .sub,.logo{opacity:0;animation:fade 1.2s ease forwards 1.1s}
+  .hero .mbtn{opacity:0;animation:fadebtn 1.2s cubic-bezier(.2,.8,.2,1) forwards 1.3s}
+  @keyframes fade{to{opacity:1}}
+  @keyframes fadebtn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+  .float{animation:rise 1.8s cubic-bezier(.2,.8,.2,1) both .1s,bob 7s ease-in-out infinite 1.9s}
+  .pebble img.ref{animation:refin 1.8s cubic-bezier(.2,.8,.2,1) both .1s,refbob 7s ease-in-out infinite 1.9s}
+  @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @keyframes refin{from{opacity:0;transform:translateY(-40px) scaleY(-1)}to{opacity:.4;transform:scaleY(-1)}}
+  @keyframes bob{50%{transform:translateY(-7px)}}
+  @keyframes refbob{50%{transform:translateY(7px) scaleY(-1)}}
+  .ring{animation:ripple 7s ease-out infinite 2.2s}
+  .ring.r2{animation-delay:5.7s}
+  @keyframes ripple{0%{opacity:0;transform:scale(.55)}12%{opacity:.55}100%{opacity:0;transform:scale(1.7)}}
+  .hero::before{animation:fog 22s ease-in-out infinite alternate}
+  @keyframes fog{from{transform:translateX(-5%)}to{transform:translateX(5%)}}
+  /* side tiles breathe */
+  .side a:hover{flex-grow:1.5}
+  .side a[aria-current=true]{flex-grow:1.9}
+  /* scroll reveals */
+  .rise{opacity:0;transform:translateY(22px);filter:blur(4px);transition:opacity 1s ease var(--d,0s),transform 1.1s cubic-bezier(.2,.8,.2,1) var(--d,0s),filter 1s ease var(--d,0s)}
+  .rise.in{opacity:1;transform:none;filter:none}
+  .plate img,.plate video{transition:transform 1.8s cubic-bezier(.2,.8,.2,1)}
+  .rise .plate img,.plate.rise img,.rise .plate video,.plate.rise video{transform:scale(1.08)}
+  .rise.in .plate img,.plate.rise.in img,.rise.in .plate video,.plate.rise.in video{transform:none}
+  .card.in,.app.in{transition:opacity 1s ease var(--d,0s),transform .5s cubic-bezier(.2,.8,.2,1),filter 1s ease var(--d,0s),box-shadow .4s}
+  .card.in:hover,.app.in:hover{transform:translateY(-5px);box-shadow:0 22px 40px -24px rgba(31,38,31,.35)}
+  .card.in:hover .plate img,.app.in:hover .plate img,.mini .rise.in:hover .plate img,.card.in:hover .plate video,.mini .rise.in:hover .plate video{transform:scale(1.04)}
+  .steps li{border-top:0}
+  .steps li::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.8,.2,1) calc(var(--d,0s) + .1s)}
+  .steps li.in::before{transform:none}
+  .phones img{transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s}
+  .phones figure.in:hover img{transform:translateY(-8px)}
+}
+</style>
+</head>
+<body>
+<div class="frame">
+<main class="page" id="top">
+
+<section class="hero" aria-label="Introduction">
+  <a class="logo" href="#top"><svg viewBox="-4.9 -4.95 8.65 9.1" aria-hidden="true"><path fill="currentColor" d="M-4.62 -2.68 -4.68 -2.72 -4.69 -2.79 -4.6 -2.85 -3.02 -2.68 -2.69 -2.81 -2.41 -2.98 -1.87 -3.06 -1.63 -2.97 -1.3 -2.75 -1.13 -2.49 -1.08 -2.22 -1.02 -2.19 -.9 -2.55 -.05 -3.98 .53 -4.58 .83 -4.75 1 -4.74 1.1 -4.51 1.05 -3.83 .95 -3.57 .94 -3.34 .89 -3.17 .91 -3.14 1.27 -3.36 1.44 -3.56 2.53 -4.16 3.23 -4.36 3.44 -4.29 3.52 -4.16 3.52 -4.08 3.39 -3.96 3.17 -3.57 3.08 -3.3 2.84 -3.01 2.74 -2.77 2.07 -1.95 1.67 -1.59 1.34 -1.18 .9 -.83 .59 -.47 .54 -.31 .82 .19 1.21 .64 2.47 1.53 2.5 1.65 2.43 1.78 2.68 2.09 2.7 2.17 2.61 2.22 2.35 2.1 2.32 2.19 2.43 2.35 3.43 3.31 3.45 3.43 3.36 3.55 3.54 3.77 3.54 3.91 3.43 3.93 3.33 3.86 1.88 2.3 1.8 2.29 1.62 2.38 1.24 2.1 1 2.12 .88 2.07 .66 1.81 .39 1.4 .08 .74 -.04 .75 -.16 .97 -.28 1.04 -.36 1.05 -.62 .98 -.77 .74 -.79 .55 -1.45 .14 -1.79 -.24 -2.13 -.76 -2.18 -1.09 -2.44 -1.75 -2.66 -2.13 -2.85 -2.28 -3.06 -2.41 -3.31 -2.47ZM1.38 -2.68 1.52 -2.6 2.47 -2.94 2.73 -3.11 2.75 -3.23 2.69 -3.3 2.62 -3.31 2.43 -3.2 1.52 -2.88 1.39 -2.78ZM.57 -1.91 .63 -1.86 .74 -1.85 .99 -1.92 1.76 -2 2.05 -2.16 2.09 -2.29 2.05 -2.35 1.94 -2.37 1.69 -2.27 .85 -2.14 .6 -2.05 .56 -2ZM.38 -1.69 .37 -1.43 .42 -1.36 1.03 -1.15 1.18 -1.25 1.19 -1.36 1.28 -1.38 1.4 -1.48 1.43 -1.58 1.34 -1.66 1.13 -1.64 .48 -1.77ZM-.17 -2.63 -.17 -2.52 -.07 -2.45 .37 -2.56 .78 -2.8 .84 -2.89 .84 -2.99 .77 -3.06 .68 -3.05 .24 -2.79 .12 -2.75 -.09 -2.76ZM-.03 -3.16 .02 -3.03 .15 -3.02 .77 -3.53 .81 -3.6 .8 -3.69 .68 -3.73 .55 -3.68 .18 -3.39ZM-2.29 -2.49 -2.21 -2.38 -2.04 -2.35 -1.9 -2.47 -1.91 -2.65 -2.03 -2.76 -2.18 -2.76 -2.28 -2.64Z"/></svg>Solder &amp; Sugar</a>
+  <h1><span style="--i:0">Ideas</span> <span style="--i:1">to</span> <span style="--i:2">Hardware</span> <span style="--i:3">That</span> <span style="--i:4">Works</span></h1>
+  <div class="pebble"><span class="ring" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span><img class="ref" src="img/hero-pebble.webp" alt=""><div class="float"><img src="img/hero-pebble.webp" alt="Room Intelligence, a small black sensor the size of a pebble, resting on still water"></div></div>
+  <p class="sub">Julia, product and operations generalist. More than fifteen devices designed with AI since September; the first boards are at the factory.</p>
+  <a class="mbtn" href="#devices">EXPLORE DEVICES <b aria-hidden="true">→</b></a>
+</section>
+
+<section class="band" id="proof"><div class="w">
+  <span class="k">AT A GLANCE</span>
+  <p class="statement rise">Since September I have taken more than fifteen devices from an idea to a 3D model, a schematic, a board, firmware and a cost sheet. PCBWay is making three of the boards as a sponsor, and the parts for them are already ordered. I share the work as I go, and engineers follow along.</p>
+  <div class="quote rise">
+    <blockquote>“Her title says pastry, but her real skills are solving problems, building in uncertainty and handling hard operations.”</blockquote>
+    <cite>DINA KARAKASH · GURUDEV CAPITAL · LINKEDIN, DECEMBER 2026</cite>
+  </div>
+</div></section>
+
+<section class="band ri" id="devices"><div class="w grid">
+  <div>
+    <span class="k">LEAD DEVICE</span>
+    <h2>Room Intelligence</h2>
+    <p class="lede">A small box by the bed that measures the room all night and tells you, each morning, what in the room may have cost you sleep.</p>
+    <ul class="facts">
+      <li>Breadboard prototype has run in my bedroom since October, with a report every morning.</li>
+      <li>Code computes every number; the AI model only writes the words, and code checks them.</li>
+      <li>iPhone app in testing, with a report for every wake-up in the night.</li>
+      <li>Small board rev C is at PCBWay now. F1, the version a factory builds in full, is designed.</li>
+      <li>A first factory batch of 100 is costed part by part.</li>
+      <li>The app's rules rest on 58 studies of bedroom conditions and sleep, each graded for strength of evidence.</li>
+      <li>Entry in the Nebius × NVIDIA hackathon, Physical AI track.</li>
+    </ul>
+    <div class="btns">
+      <a class="mbtn" href="https://claude.ai/artifact/P9eQQPTsFjjnuHn7bV27td" target="_blank" rel="noopener">OPEN F1 IN 3D <b aria-hidden="true">→</b></a>
+      <a class="gbtn" href="https://github.com/CyberCakeCat/Room-Intelligence-IoT" target="_blank" rel="noopener">CODE ON GITHUB</a>
+    </div>
+  </div>
+  <div class="pics">
+    <div class="plate" style="--c:#E8E3DC"><video class="dv" src="vid/ri.mp4" poster="vid/ri.webp" muted loop playsinline autoplay preload="metadata" aria-label="Room Intelligence F1 turning and opening to show the board inside"></video></div>
+    <div class="plate"><img loading="lazy" decoding="async" src="img/ri-apart.webp" alt="Room Intelligence F1 taken apart"></div>
+    <div class="plate"><img loading="lazy" decoding="async" src="img/ri-revc.webp" alt="Room Intelligence rev C board with sensor modules"></div>
+  </div>
+</div>
+<div class="w approw">
+  <div>
+    <span class="k">THE APP</span>
+    <p class="apptxt rise">Each morning the night becomes a few calm sentences, a card for every wake-up and one thing to try tonight.</p>
+    <p class="appnote rise">Screens from the iPhone app in testing, shown with a sample night.</p>
+  </div>
+  <div class="phones">
+    <figure class="rise"><img src="img/app-ri-night.webp" alt="Room Intelligence app: summary of the night with sleep, wake-ups, pulse and room" loading="lazy"><figcaption>The night, in plain words</figcaption></figure>
+    <figure class="rise"><img src="img/app-ri-wake.webp" alt="Room Intelligence app: one wake-up with pulse chart and what may have woken you" loading="lazy"><figcaption>Each wake-up: body, room and a possible cause</figcaption></figure>
+    <figure class="rise"><img src="img/app-ri-tonight.webp" alt="Room Intelligence app: body and room card and a tip for tonight" loading="lazy"><figcaption>Body and room together, and one thing to try tonight</figcaption></figure>
+  </div>
+</div>
+</section>
+
+<section class="band" id="bench"><div class="w">
+  <span class="k">ON THE BENCH</span>
+  <h2>Three more devices with real boards and code</h2>
+  <div class="cards">
+    <article class="card rise">
+      <div class="plate" style="--c:#D8CCC2"><video class="dv" src="vid/pocket.mp4" poster="vid/pocket.webp" muted loop playsinline autoplay preload="metadata" aria-label="Pocket Lie Detector keychain turning"></video></div>
+      <div class="body"><h3>Pocket Lie Detector</h3>
+        <p class="prob">A party game on a keychain: thumbs on two gold fingerprints, ask a question, the screen says TRUTH, HMM or LIE. It reads skin response, so it is sold as a game.</p>
+        <span class="stage">BOARD AT THE FACTORY · KIT PLANNED</span>
+        <a class="more" href="https://claude.ai/artifact/Xm5xXrtCyXfY6yBf5CXtZu" target="_blank" rel="noopener">SEE IT IN 3D</a></div>
+    </article>
+    <article class="card rise">
+      <div class="plate" style="--c:#E3DDD5"><video class="dv" src="vid/glow.mp4" poster="vid/glow.webp" muted loop playsinline autoplay preload="metadata" aria-label="Glow Menu e-ink frame turning and opening into its layers"></video></div>
+      <div class="body"><h3>Glow Menu</h3>
+        <p class="prob">An e-ink frame on the bathroom wall with today's skincare steps, morning and evening. Touch through the glass to tick a step. One charge lasts about a year (calculated).</p>
+        <span class="stage">BOARD SPONSORED BY PCBWAY</span>
+        <a class="more" href="https://claude.ai/artifact/2kTSJ8gCaCGyhz5Zxvgb3X" target="_blank" rel="noopener">SEE IT IN 3D</a></div>
+    </article>
+    <article class="card rise">
+      <div class="plate" style="--c:#D6DCE0"><video class="dv" src="vid/pendant.mp4" poster="vid/pendant.webp" muted loop playsinline autoplay preload="metadata" aria-label="Whisper Locket, a round screen pendant, turning slowly"></video></div>
+      <div class="body"><h3>Whisper Locket</h3>
+        <p class="prob">A round screen on a cord. Press and talk: it records, sends the audio over Wi-Fi, and the thought comes back as a sorted note (idea, task or question) in Telegram and a notes folder. The audio is deleted once it is read.</p>
+        <span class="stage">WORKS END TO END · OPEN SOURCE</span>
+        <a class="more" href="https://github.com/CyberCakeCat/whisper-locket" target="_blank" rel="noopener">CODE ON GITHUB</a></div>
+    </article>
+  </div>
+  <span class="k minik rise">MORE DESIGNS</span>
+  <div class="mini">
+    <figure class="rise"><div class="plate" style="--c:#D3DDD6"><video class="dv" src="vid/compass.mp4" poster="vid/compass.webp" muted loop playsinline autoplay preload="metadata" aria-label="Sound Compass board turning, its ring of lights pointing to a sound"></video></div><figcaption><b>Sound Compass</b><span>A ring of lights that points to a sound</span></figcaption></figure>
+    <figure class="rise"><div class="plate" style="--c:#E7E2D5"><video class="dv" src="vid/chiffon.mp4" poster="vid/chiffon.webp" muted loop playsinline autoplay preload="metadata" aria-label="Chiffon pastel synth turning while its keys light up"></video></div><figcaption><b>Chiffon</b><span>Pastel synth with 13 keys, a colour for every note</span></figcaption></figure>
+    <figure class="rise"><div class="plate" style="--c:#DCE3E0"><video class="dv" src="vid/tuile.mp4" poster="vid/tuile.webp" muted loop playsinline autoplay preload="metadata" aria-label="Tuile cat bookmark turning and opening to show the camera board"></video></div><figcaption><b>Tuile</b><span>Cat bookmark that reads book text to your phone</span></figcaption></figure>
+    <figure class="rise"><div class="plate" style="--c:#E9DEDD"><video class="dv" src="vid/band.mp4" poster="vid/band.webp" muted loop playsinline autoplay preload="metadata" aria-label="Sugar Band sleep band turning"></video></div><figcaption><b>Sugar Band</b><span>Private sleep band, data stays on the phone</span></figcaption></figure>
+    <figure class="rise"><div class="plate" style="--c:#EAD9DF"><video class="dv" src="vid/mp3.mp4" poster="vid/mp3.webp" muted loop playsinline autoplay preload="metadata" aria-label="mp3 is back player turning"></video></div><figcaption><b>mp3 is back</b><span>Pocket MP3 player, the board is the case</span></figcaption></figure>
+    <figure class="rise"><div class="plate" style="--c:#DFDBE8"><video class="dv" src="vid/heart.mp4" poster="vid/heart.webp" muted loop playsinline autoplay preload="metadata" aria-label="Heartline messenger turning and opening"></video></div><figcaption><b>Heartline</b><span>Off-grid family messenger over LoRa</span></figcaption></figure>
+    <figure class="rise"><div class="plate" style="--c:#DCD6CE"><video class="dv" src="vid/alex.mp4" poster="vid/alex.webp" muted loop playsinline autoplay preload="metadata" aria-label="Alexandria pocket library board turning"></video></div><figcaption><b>Alexandria</b><span>Wikipedia and maps with no internet</span></figcaption></figure>
+    <figure class="rise"><div class="plate" style="--c:#E6DFD0"><video class="dv" src="vid/oracle.mp4" poster="vid/oracle.webp" muted loop playsinline autoplay preload="metadata" aria-label="Oracle Deck in its tin turning"></video></div><figcaption><b>Oracle Deck</b><span>Offline game console in a sweet tin</span></figcaption></figure>
+    <figure class="rise"><div class="plate" style="--c:#D5E0DC"><video class="dv" src="vid/arm.mp4" poster="vid/arm.webp" muted loop playsinline autoplay preload="metadata" aria-label="Whisk Arm robot arm and its leader arm turning"></video></div><figcaption><b>Whisk Arm</b><span>Desk robot arm you steer with a copy arm</span></figcaption></figure>
+    <figure class="rise"><div class="plate" style="--c:#DCE3E0"><video class="dv" src="vid/drone.mp4" poster="vid/drone.webp" muted loop playsinline autoplay preload="metadata" aria-label="Meringue mini drone hovering with spinning propellers"></video></div><figcaption><b>Meringue</b><span>65 mm indoor drone on its own board</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="software" style="padding-top:0"><div class="w">
+  <span class="k">SOFTWARE</span>
+  <h2>I ship apps too</h2>
+  <div class="soft">
+    <article class="app rise">
+      <div class="plate phone" style="--c:#2E3A2A"><img loading="lazy" decoding="async" src="img/wildmuse.webp" alt="Wild Muse app: map of your archetypes"><img loading="lazy" decoding="async" src="img/wildmuse2.webp" alt="Wild Muse app: dream journal"></div>
+      <div class="body"><h3>Wild Muse</h3><p class="prob">A dream journal and self-reflection app with an AI mentor, in four languages, for iPhone and the web. I built it as founder: product, design, prompts and evals.</p>
+      <span class="stage">LIVE ON THE APP STORE</span>
+      <a class="more" href="https://wildmuse.app" target="_blank" rel="noopener">WILDMUSE.APP</a></div>
+    </article>
+    <article class="app rise">
+      <div class="plate" style="--c:#F1EFEA"><img loading="lazy" decoding="async" src="img/cafe-drawing.webp" alt="My Way Hospitality course: an architect-style drawing of a pâtisserie café" style="object-position:50% 50%"></div>
+      <div class="body"><h3>My Way Hospitality</h3><p class="prob">A practical course for people opening their first café or restaurant in the UK: four formats, calculators, a supplier directory and a workbook. Testing version live with outside testers.</p></div>
+    </article>
+    <article class="app rise">
+      <div class="plate phone" style="--c:#E7E1F3"><img loading="lazy" decoding="async" src="img/fridge-home.webp" alt="Fridge app: food at home sorted by use-by date, with what to eat first"><img loading="lazy" decoding="async" src="img/fridge-recipe.webp" alt="Fridge app: a recipe from what is at home, with the cost per portion"></div>
+      <div class="body"><h3>Fridge</h3><p class="prob">Keeps track of the food at home and its use-by dates. Photograph a receipt and AI fills in the food and prices. Suggests recipes from what you have, with the cost per portion, and shows what was spent and thrown away. Working web app, in Russian for now.</p></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band method" id="method"><div class="w">
+  <span class="k">HOW I WORK</span>
+  <h2>One person, the whole chain, with AI as the team</h2>
+  <p class="lede">Every device goes through the same five steps, and each step leaves files a factory or an investor can check.</p>
+  <ol class="steps">
+    <li class="rise"><b>Problem</b><p>A real annoyance, a first-principles check of what can be measured, and a decision log.</p></li>
+    <li class="rise"><b>3D first</b><p>An interactive 3D page with every part, the build step by step and the case.</p></li>
+    <li class="rise"><b>Board</b><p>Schematic and layout in KiCad, design checks at zero errors, files for the factory.</p></li>
+    <li class="rise"><b>Firmware and app</b><p>Code that compiles and is tested on a computer before the board arrives.</p></li>
+    <li class="rise"><b>Economics</b><p>Real prices from real shops, the cost of one unit and of 100, and who assembles what.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="growth"><div class="w">
+  <span class="k">GROWTH</span>
+  <h2>Building it with researchers and with the women it is for</h2>
+  <p class="lede">Room Intelligence is moving toward one use, better sleep in perimenopause. In December I started building the circle around it: university teams who can test it properly, and the women who will use it.</p>
+  <div class="lanes">
+    <div class="lane rise" style="--t:var(--sage)">
+      <h3>University research</h3>
+      <ul>
+        <li><b>Letters to eleven research teams</b><span>Sleep, buildings and women's health groups at UK universities, plus health-innovation networks. Each got a short research demo of Room Intelligence.</span></li>
+        <li><b>First replies are in</b><span>A university team that studies how homes affect sleep asked for a call, and a London health-innovation network invited me to its innovation clinic.</span></li>
+        <li><b>What I ask them for</b><span>To shape a small home study together: what to measure, how women log their nights, and how the data is shared safely.</span></li>
+        <li class="nx"><b>NEXT</b><span>The first calls, with the aim of one university partner for a small study.</span></li>
+      </ul>
+    </div>
+    <div class="lane rise" style="--t:var(--powder)">
+      <h3>Women's health</h3>
+      <ul>
+        <li><b>Listening first</b><span>What women write about perimenopause in forums and in published studies of their posts. Broken sleep and feeling too hot at night come up again and again.</span></li>
+        <li><b>Checking the science</b><span>Studies of bedroom conditions and sleep, each graded for strength of evidence. Room heat has some of the best evidence, so it leads the design.</span></li>
+        <li><b>An honest promise</b><span>It helps a woman find the bedroom conditions she sleeps best in. It does not diagnose or treat anything, and it works beside the trackers she already wears.</span></li>
+        <li class="nx"><b>NEXT</b><span>Interviews with women in the UK, to hear it first-hand.</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="aside rise">Also in December: I presented Room Intelligence at a London AI builders' evening.</p>
+</div></section>
+
+<section class="band" id="next" style="padding-top:0"><div class="w">
+  <span class="k">WHAT'S NEXT</span>
+  <h2>The next six months</h2>
+  <div class="tl">
+    <div class="rise"><time>EARLY JANUARY</time><div><b>First boards from PCBWay</b><p>Pocket Lie Detector, Room Intelligence rev C and Glow Menu, assembled by hand and filmed for YouTube. Parts are already ordered.</p></div></div>
+    <div class="rise"><time>JANUARY</time><div><b>Room Intelligence final device</b><p>All analysis moves onto the phone, so private sleep data stays private. A second unit goes to another home.</p></div></div>
+    <div class="rise"><time>JANUARY – MARCH</time><div><b>Kickstarter pre-launch</b><p>Pocket Lie Detector as a solder kit. Launch in mid-March only if 300 people follow the pre-launch page by the end of February.</p></div></div>
+    <div class="rise"><time>SPRING</time><div><b>Ten user interviews and the App Store</b><p>Room Intelligence app goes to App Store review after the interviews.</p></div></div>
+    <div class="rise"><time>BY JUNE</time><div><b>First factory batch of 100</b><p>Room Intelligence F1, with UK and EU certification.</p></div></div>
+  </div>
+  <span class="k" style="margin-top:48px">HOW IT MAKES MONEY · THE PLAN</span>
+  <div class="model">
+    <div class="rise" style="--t:var(--powder)"><h3>Kits and devices</h3><p>Crowdfunded first batches, then direct sales of kits and finished devices.</p></div>
+    <div class="rise" style="--t:var(--sage)"><h3>Open designs</h3><p>Designs and guides published openly, so the audience builds trust and becomes the market.</p></div>
+    <div class="rise" style="--t:#C9CCC2"><h3>Partners</h3><p>Board makers and parts shops as sponsors, as PCBWay already is, and as affiliate partners.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="background" style="padding-top:0"><div class="w bg">
+  <div><span class="k">BEFORE HARDWARE</span><h2>Operations is where I come from</h2></div>
+  <ul>
+    <li class="rise"><b>My own food business in Turkey</b><span>From the kitchen to the contracts, including supply to an airport.</span></li>
+    <li class="rise"><b>Product owner for a fintech app in Turkey</b><span>Research, a 47-screen product spec and the prototype of an inflation-aware money app, reviewed with the CEO.</span></li>
+    <li class="rise"><b>Founder of two apps</b><span>Wild Muse and My Way Hospitality, from idea to live product.</span></li>
+    <li class="rise"><b>Learning electronics in public</b><span>Since September 2026, on Instagram and YouTube as Solder &amp; Sugar.</span></li>
+  </ul>
+</div></section>
+
+<section class="contact" id="contact"><div class="w">
+  <div><span class="k" style="color:#C9D0C3">CONTACT</span><h2>Let's talk.</h2><p>I'm looking for people who back small hardware teams early. I'm happy to show the devices, the files and the numbers behind them.</p></div>
+  <div class="links">
+    <a class="main" href="https://ig.me/m/iot.ai.me" target="_blank" rel="noopener">Write to me <span>INSTAGRAM MESSAGE →</span></a>
+    <a href="https://www.instagram.com/iot.ai.me/" target="_blank" rel="noopener">Instagram <span>@IOT.AI.ME</span></a>
+    <a href="https://youtu.be/lVmnu70yfd4" target="_blank" rel="noopener">YouTube <span>SOLDER &amp; SUGAR</span></a>
+    <a href="https://github.com/CyberCakeCat" target="_blank" rel="noopener">GitHub <span>CODE AND GUIDES</span></a>
+  </div>
+</div></section>
+<footer><div class="w"><span>Solder &amp; Sugar, London, 2026. Devices designed with Claude, on Espressif chips.</span><span>Facts from project files, 15 December 2026.</span></div></footer>
+</main>
+
+<nav class="side" aria-label="Sections">
+  <a href="#top" style="--t:var(--powder)">Home</a>
+  <a href="#proof" style="--t:var(--powder)">At a glance</a>
+  <a href="#devices" style="--t:var(--sage)">Room Intelligence</a>
+  <a href="#bench" style="--t:var(--sage)">Devices</a>
+  <a href="#software" style="--t:var(--sage)">Software</a>
+  <a href="#method" class="d" style="--t:var(--olive)">How I work</a>
+  <a href="#growth" class="d" style="--t:#80867A">Growth</a>
+  <a href="#next" class="d" style="--t:var(--olive2)">What's next</a>
+  <a href="#background" class="d" style="--t:var(--moss)">Background</a>
+  <a href="#contact" class="d" style="--t:var(--forest)">Contact</a>
+</nav>
+</div>
+<script>
+{
+  const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('main h2, main .lede, main .k, .ri .plate').forEach(el=>{if(!el.closest('.hero'))el.classList.add('rise')});
+  const els=[...document.querySelectorAll('.rise')];
+  els.forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rise'));el.style.setProperty('--d',Math.min(sib.indexOf(el)*0.09,0.45)+'s')});
+  const show=el=>el.classList.add('in');
+  const links=[...document.querySelectorAll('.side a')];
+  // device loops: play only on screen, still frame for reduced motion
+  const vids=[...document.querySelectorAll('video.dv')];
+  if(!motion){vids.forEach(v=>{v.removeAttribute('autoplay');v.pause()})}
+  else if('IntersectionObserver' in window){
+    const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}else v.pause()}),{rootMargin:'120px 0px'});
+    vids.forEach(v=>vo.observe(v));
+  }
+
+  if(!motion||!('IntersectionObserver' in window)){els.forEach(show)}
+  else{
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(el=>io.observe(el));
+    const check=()=>els.forEach(el=>{if(!el.classList.contains('in')&&el.getBoundingClientRect().top<innerHeight*.94)show(el)});
+    setTimeout(check,2500);
+    const hero=document.querySelector('.hero'),h1=hero.querySelector('h1'),peb=hero.querySelector('.pebble');
+    let t=0;
+    addEventListener('scroll',()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;check();const y=scrollY;if(y<hero.offsetHeight){h1.style.setProperty('--hy',(y*-.18)+'px');peb.style.setProperty('--py',(y*.12)+'px')}})},{passive:true});
+  }
+  if('IntersectionObserver' in window){
+    const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id='#'+e.target.id;links.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')===id?'true':'false'))}}),{rootMargin:'-45% 0px -50% 0px'});
+    secs.forEach(s=>so.observe(s));
+  }
+}
+</script>
+</body>
+</html>
