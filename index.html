@@ -164,7 +164,7 @@ p{margin:0}
 .contact .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:end}
 .contact p{color:#D4D9CE;margin-top:14px;max-width:30em}
 .links{display:grid;gap:8px}
-.links a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:12px 18px;border-radius:12px;background:rgba(255,255,255,.08);text-decoration:none;font-weight:500}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:12px 18px;border-radius:12px;background:rgba(255,255,255,.08);text-decoration:none;font-weight:500}
 .links a:hover{background:rgba(255,255,255,.14)}
 .links a span{font:500 12.5px "IBM Plex Mono",monospace;letter-spacing:.04em;color:#C9D0C3}
 .links a.main{background:#F2F0EA;color:var(--forest)}.links a.main span{color:var(--moss)}
@@ -270,7 +270,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between
       <li>Entry in the Nebius × NVIDIA hackathon, Physical AI track.</li>
     </ul>
     <div class="btns">
-      <a class="mbtn" href="mailto:juliazabrodska2026@gmail.com?subject=Room%20Intelligence%20F1%20in%203D&amp;body=Hi%20Julia%2C%0A%0AI%20would%20like%20to%20see%20the%203D%20model%20of%20Room%20Intelligence%20F1.%0A%0A">EMAIL ME TO SEE F1 IN 3D <b aria-hidden="true">→</b></a>
+      <a class="mbtn" href="#contact" data-mail data-s="Room Intelligence F1 in 3D" data-b="Room Intelligence F1">EMAIL ME TO SEE F1 IN 3D <b aria-hidden="true">→</b></a>
       <a class="gbtn" href="https://github.com/CyberCakeCat/Room-Intelligence-IoT" target="_blank" rel="noopener">CODE ON GITHUB</a>
     </div>
   </div>
@@ -303,14 +303,14 @@ footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between
       <div class="body"><h3>Pocket Lie Detector</h3>
         <p class="prob">A party game on a keychain: thumbs on two gold fingerprints, ask a question, the screen says TRUTH, HMM or LIE. It reads skin response, so it is sold as a game.</p>
         <span class="stage">BOARD AT THE FACTORY · KIT PLANNED</span>
-        <a class="more" href="mailto:juliazabrodska2026@gmail.com?subject=Pocket%20Lie%20Detector%20in%203D&amp;body=Hi%20Julia%2C%0A%0AI%20would%20like%20to%20see%20the%203D%20model%20of%20the%20Pocket%20Lie%20Detector.%0A%0A">EMAIL ME TO SEE IT IN 3D</a></div>
+        <a class="more" href="#contact" data-mail data-s="Pocket Lie Detector in 3D" data-b="the Pocket Lie Detector">EMAIL ME TO SEE IT IN 3D</a></div>
     </article>
     <article class="card rise">
       <div class="plate" style="--c:#E3DDD5"><video class="dv" src="vid/glow.mp4" poster="vid/glow.webp" muted loop playsinline autoplay preload="metadata" aria-label="Glow Menu e-ink frame turning and opening into its layers"></video></div>
       <div class="body"><h3>Glow Menu</h3>
         <p class="prob">An e-ink frame on the bathroom wall with today's skincare steps, morning and evening. Touch through the glass to tick a step. One charge lasts about a year (calculated).</p>
         <span class="stage">BOARD SPONSORED BY PCBWAY</span>
-        <a class="more" href="mailto:juliazabrodska2026@gmail.com?subject=Glow%20Menu%20in%203D&amp;body=Hi%20Julia%2C%0A%0AI%20would%20like%20to%20see%20the%203D%20model%20of%20Glow%20Menu.%0A%0A">EMAIL ME TO SEE IT IN 3D</a></div>
+        <a class="more" href="#contact" data-mail data-s="Glow Menu in 3D" data-b="Glow Menu">EMAIL ME TO SEE IT IN 3D</a></div>
     </article>
     <article class="card rise">
       <div class="plate" style="--c:#D6DCE0"><video class="dv" src="vid/pendant.mp4" poster="vid/pendant.webp" muted loop playsinline autoplay preload="metadata" aria-label="Whisper Locket, a round screen pendant, turning slowly"></video></div>
@@ -427,7 +427,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between
 <section class="contact" id="contact"><div class="w">
   <div><span class="k" style="color:#C9D0C3">CONTACT</span><h2>Let's talk.</h2><p>I'm looking for people who back small hardware teams early. I'm happy to show the devices, the files and the numbers behind them.</p></div>
   <div class="links">
-    <a class="main" href="mailto:juliazabrodska2026@gmail.com?subject=Solder%20%26%20Sugar">Write me an email <span>juliazabrodska2026@gmail.com →</span></a>
+    <a class="main" href="#contact" data-mail data-s="Solder &amp; Sugar">Write me an email <span>EMAIL →</span></a>
     <a href="https://www.instagram.com/iot.ai.me/" target="_blank" rel="noopener">Instagram <span>@IOT.AI.ME</span></a>
     <a href="https://youtu.be/Nlg0gGloWhk" target="_blank" rel="noopener">YouTube <span>SOLDER &amp; SUGAR</span></a>
     <a href="https://github.com/CyberCakeCat" target="_blank" rel="noopener">GitHub <span>CODE AND GUIDES</span></a>
@@ -481,6 +481,22 @@ footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between
     secs.forEach(s=>so.observe(s));
   }
 }
+</script>
+<script>
+/* email links: the address is put together only when a person points at, taps or focuses the link */
+(function(){
+  var who=['juliazabrodska2026','soldersugar'],where=['gmail','com'];
+  function to(a){
+    var u='mai'+'lto:'+who.join('+')+String.fromCharCode(64)+where.join('.')+'?subject='+encodeURIComponent(a.dataset.s);
+    if(a.dataset.b)u+='&body='+encodeURIComponent('Hi Julia,\n\nI would like to see the 3D model of '+a.dataset.b+'.\n\n');
+    return u;
+  }
+  document.querySelectorAll('a[data-mail]').forEach(function(a){
+    function arm(){a.setAttribute('href',to(a))}
+    ['pointerenter','touchstart','mousedown','focus'].forEach(function(e){a.addEventListener(e,arm,{passive:true})});
+    a.addEventListener('click',function(ev){if(a.getAttribute('href').indexOf('mai'+'lto:')!==0){ev.preventDefault();location.href=to(a)}});
+  });
+})();
 </script>
 </body>
 </html>
